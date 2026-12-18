@@ -1,5 +1,6 @@
 /* =========================================================
    SPM GO! — styles
+   Author: heyziq05 (https://github.com/heyziq05)
    ========================================================= */
 /* Self-hosted fonts (work offline in the PWA) */
 @font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2-variations"), url("../fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
@@ -375,6 +376,8 @@ svg { display: block; }
 .status.live { background: rgba(255,148,102,.16); color: var(--live); }
 .status.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.4s ease-in-out infinite; }
 .status.done { background: rgba(98,214,162,.12); color: var(--ok); }
+.status.retake { background: transparent; color: var(--live); box-shadow: inset 0 0 0 1.5px rgba(255,148,102,.7); }
+.chip.retake { color: var(--live); border-color: rgba(255,148,102,.5); background: rgba(255,148,102,.1); font-weight: 600; }
 @keyframes pulse { 50% { opacity: .3; } }
 
 .pc-subject { font: 700 clamp(21px, 5.4vw, 26px)/1.12 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }

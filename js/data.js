@@ -1,11 +1,14 @@
 /* =====================================================================
    SPM GO! — exam schedule & settings
+   Author: heyziq05 (https://github.com/heyziq05)
    ---------------------------------------------------------------------
    This is the only file you need to edit to update the app.
 
    • Change the year in SPM_CONFIG.year — every date below uses it.
-   • Each exam: date 'MM-DD', subject, optional paper detail, and the
-     module ids it belongs to (see SPM_MODULES).
+   • Each exam: date 'MM-DD' (uses the year above) or a full 'YYYY-MM-DD'
+     (for papers in another year), subject, optional paper detail, and
+     the module ids it belongs to (see SPM_MODULES).
+   • retake: true marks a re-sit paper (shows a "Retake" badge).
    • Optional per-exam times: start: 'HH:MM', end: 'HH:MM' (24h, Malaysia
      time). Without them, defaultStart / defaultEnd are used.
      The countdown targets the START time; a paper counts as finished at
@@ -47,4 +50,12 @@ window.SPM_EXAMS = [
   { date: '12-03', subject: 'Fizik',              paper: 'Kertas 1 & Kertas 2', modules: ['bertulis'] },
   { date: '12-15', subject: 'Kimia',              paper: 'Kertas 1 & Kertas 2', modules: ['bertulis'] },
   { date: '12-17', subject: 'Matematik Tambahan', paper: 'Kertas 1 & Kertas 2', modules: ['bertulis'] },
+
+  /* Peperiksaan semula (retake) — Lembaga Peperiksaan, 5 Disember 2026.
+     14 Jan 2027 is a public holiday (Hari Keputeraan YDP Besar Negeri Sembilan). */
+  { date: '2027-01-11', subject: 'Matematik',   paper: 'Kertas 2 (1449/2)',   start: '08:15', end: '10:45', modules: ['bertulis'], retake: true },
+  { date: '2027-01-12', subject: 'Fizik',       paper: 'Kertas 1 (4531/1)',   start: '08:15', end: '09:30', modules: ['bertulis'], retake: true },
+  { date: '2027-01-13', subject: 'Sejarah',     paper: 'Kertas 1 (1249/1)',   start: '08:15', end: '09:15', modules: ['bertulis'], retake: true },
+  { date: '2027-01-18', subject: 'Biologi',     paper: 'Kertas 1 (4551/1)',   start: '08:15', end: '09:30', modules: ['bertulis'], retake: true },
+  { date: '2027-01-18', subject: 'Biologi',     paper: 'Kertas 2 (4551/2)',   start: '10:45', end: '13:15', modules: ['bertulis'], retake: true },
 ];

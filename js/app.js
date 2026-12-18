@@ -1,5 +1,6 @@
 /* =========================================================
    SPM GO! — app logic
+   Author: heyziq05 (https://github.com/heyziq05)
    Schedule lives in js/data.js
    ========================================================= */
 (() => {
@@ -25,7 +26,7 @@
   const now = () => Date.now() + clockOffset;
 
   /* ---------- Exams ---------- */
-  const ts = (md, hm) => Date.parse(`${C.year}-${md}T${hm}:00${C.utcOffset}`);
+  const ts = (d, hm) => Date.parse(`${/^\d{4}-/.test(d) ? d : `${C.year}-${d}`}T${hm}:00${C.utcOffset}`);
   const EXAMS = window.SPM_EXAMS.map((e, i) => {
     const startTs = ts(e.date, e.start || C.defaultStart);
     const endTs = ts(e.date, e.end || C.defaultEnd);
@@ -197,6 +198,7 @@
       el.subject.textContent = target.subject;
       const chips = target.modules.map(id => `<span class="chip accent">${icon(moduleById[id].icon)}${esc(moduleById[id].name)}</span>`);
       if (target.paper && !target.modules.some(id => moduleById[id].name === target.paper)) chips.unshift(`<span class="chip">${esc(target.paper)}</span>`);
+      if (target.retake) chips.unshift('<span class="chip retake">Retake</span>');
       el.meta.innerHTML = chips.join('');
     } else if (next) {
       el.heroLabel.textContent = d === 1 ? 'Day left' : 'Days left';
@@ -273,7 +275,9 @@
 
   function renderPapers(t, animate) {
     const mod = moduleById[selected];
-    const list = EXAMS.filter(e => e.modules.includes(mod.id));
+    const chrono = EXAMS.filter(e => e.modules.includes(mod.id));
+    // Upcoming / in-progress papers first, completed ones moved to the end
+    const list = [...chrono.filter(e => statusOf(e, t) !== 'done'), ...chrono.filter(e => statusOf(e, t) === 'done')];
     const nextId = nextExam(t)?.id;
     el.papers.setAttribute('aria-labelledby', `tab-${mod.id}`);
     el.papers.innerHTML = `
@@ -286,7 +290,7 @@
         const paper = e.paper && e.paper !== mod.name ? `<p class="pc-paper">${esc(e.paper)}</p>` : '';
         return `<li class="paper-card" data-status="${shown}" data-id="${e.id}" style="--i:${animate ? i : 0};${animate ? '' : 'animation:none'}">
           <div class="pc-main">
-            <div class="pc-top"><span class="pc-index">${pad(i + 1)}</span>${tag ? `<span class="status ${shown}">${tag}</span>` : ''}</div>
+            <div class="pc-top"><span class="pc-index">${pad(chrono.indexOf(e) + 1)}</span>${tag ? `<span class="status ${shown}">${tag}</span>` : ''}${e.retake ? '<span class="status retake">Retake</span>' : ''}</div>
             <h3 class="pc-subject">${esc(e.subject)}</h3>
             ${paper}
             <div class="pc-actions">
@@ -315,7 +319,7 @@
     const btn = ev.target.closest('[data-ics]');
     if (!btn) return;
     const e = EXAMS.find(x => x.id === Number(btn.dataset.ics));
-    const title = `SPM ${C.year}: ${e.subject}${e.paper ? ` (${e.paper})` : ''}`;
+    const title = `SPM ${C.year}${e.retake ? ' (retake)' : ''}: ${e.subject}${e.paper ? ` (${e.paper})` : ''}`;
     const ics = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SPM GO//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
       `UID:spmgo-${C.year}-${e.date}-${e.id}@spmgo`, `DTSTAMP:${icsStamp(Date.now())}`,
